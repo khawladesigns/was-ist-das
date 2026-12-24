@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Was ist das?</title>
+<meta name="description" content="Learn German words from A1 to B2 with pictures: match, listen, spell and practise der, die, das.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1830);--ink:light-dark(#1f1a38,#f6f2ff);--soft:light-dark(#625d78,#b9b2d0);--line:light-dark(#dcd8e8,#3b3557);
+--a:light-dark(#ffb4a6,#7d3f3b);--b:light-dark(#a6dcfa,#27557a);--c:light-dark(#ffe07a,#77601c);--d:light-dark(#b8e8c4,#2c6248);
+--der:light-dark(#1259b8,#8cc4ff);--die:light-dark(#bf1f3c,#ff9dab);--das:light-dark(#13713c,#86dfa5);--good:#13713c;--bad:#bf1f3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit;min-height:44px}button,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 16px 0}
+h1{font-size:24px;line-height:1.1;margin:0 auto 0 0}
+header select,header button,footer button,.tools input,.tools button{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:0 12px}
+header button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.levels{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+header .levels button{border:0;border-radius:0;padding:0 10px;min-height:40px;font-weight:500}
+nav{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none;flex:none}
+nav button{flex:none;background:none;border:0;border-bottom:4px solid transparent;padding:0 10px;color:var(--soft)}
+nav button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+#game{flex:1 0 400px;position:relative;display:grid}
+.quad{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+.q{border:0;border-radius:0;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:opacity .2s}
+.q:nth-child(1),.a{background:var(--a)}.q:nth-child(2),.b{background:var(--b)}.q:nth-child(3),.c{background:var(--c)}.q:nth-child(4),.d{background:var(--d)}
+.q:hover svg{transform:scale(1.06)}svg{display:block;transition:transform .15s}
+.pics .q svg{width:min(62%,24vh,210px);aspect-ratio:1}
+.pics .q:nth-child(-n+2){padding-bottom:44px}.pics .q:nth-child(n+3){padding-top:44px}
+.done .q:not(.right):not(.wrong){opacity:.35}
+.q .tag{position:absolute;background:var(--bg);border-radius:8px;padding:2px 10px;font-weight:500;font-size:15px}
+.pics .q:nth-child(-n+2) .tag{top:10px}.pics .q:nth-child(n+3) .tag{bottom:10px}
+.right{box-shadow:inset 0 0 0 7px var(--good)}.wrong{box-shadow:inset 0 0 0 7px var(--bad)}
+.plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);border:0;border-radius:18px;padding:8px 22px;font-weight:700;font-size:clamp(25px,7vw,44px);line-height:1.2;min-height:70px;white-space:nowrap;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 #0003}
+.plate.long{font-size:clamp(17px,4.9vw,38px)}
+.plate .say{width:26px;height:26px;flex:none}
+.split{display:grid;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}
+.show{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--c);padding:14px;gap:10px;position:relative}
+.show svg{width:min(56%,30vh,250px);aspect-ratio:1}
+.words .show{background:light-dark(#efebfa,#4d4675)}.words .q{font-size:clamp(17px,4.4vw,30px);font-weight:700;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.arts .q{font-size:clamp(28px,8vw,52px);font-weight:700}.arts .q:nth-child(1){background:var(--b)}.arts .q:nth-child(2){background:var(--a)}.arts .q:nth-child(3){background:var(--d)}
+.big{font-size:clamp(26px,7vw,44px);font-weight:700;line-height:1.1}
+.spell{background:var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:14px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.row[lang]{flex-wrap:nowrap;width:100%}
+.slot{flex:0 1 46px;height:52px;border-bottom:4px solid var(--ink);font-size:30px;font-weight:700;text-align:center}
+.key{width:50px;height:54px;border:0;border-radius:12px;background:var(--bg);font-size:25px;font-weight:700;box-shadow:0 4px 0 #0003}
+.key:disabled{opacity:.2;box-shadow:none}.key.no{background:var(--bad);color:#fff;animation:sh .25s}
+@keyframes sh{25%{translate:-5px}75%{translate:5px}}
+footer{flex:none;min-height:76px;padding:8px 16px;display:flex;align-items:center;gap:14px}
+#info{flex:1}#info b{font-size:19px}#info small{display:block;font-size:15px;color:var(--soft)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--das)}
+#next{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;padding:0 22px}
+#book{flex:1;padding-bottom:40px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px}.tools input{flex:1 1 200px}.tools p{flex:1 0 100%;margin:0;color:var(--soft)}
+#book h2{margin:0;padding:18px 16px 10px;font-size:24px}#book section{padding-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:8px;padding:0 16px}
+.card{background:var(--bg);border:0;border-radius:14px;padding:14px 8px;text-align:center;line-height:1.3}
+.card svg{width:64px;height:64px;margin:0 auto 8px}.card>b,.card>span{display:block;overflow-wrap:anywhere;hyphens:auto}.card>span{font-size:14px;color:var(--soft)}
+.dots{display:flex!important;justify-content:center;gap:4px;margin-top:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--das)}
+@media(min-width:760px){.split{grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr))}.show svg{width:min(70%,42vh,340px)}.pics .q svg{width:min(48%,25vh,250px)}}
+@media(max-width:560px){#topic{flex:1 1 0}header button,header select{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><h1 lang="de">Was ist das?</h1>
+<div class="levels" id="levels" role="group" aria-label="Level"></div>
+<select id="topic" aria-label="Topic"></select>
+<button id="sound" aria-pressed="true">Sound</button>
+<button id="words" aria-pressed="false">Word list</button></header>
+<nav id="modes" aria-label="Game"></nav>
+<main id="game"></main>
+<main id="book" hidden></main>
+<footer id="foot"><div id="info" aria-live="polite"></div><button id="next">Next</button></footer>
+<script src="words.js"></script><script src="pics.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), pic=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${PICS[k]}</svg>`;
+const SAY='<svg class="say" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
+const ALL=Object.entries(LEVELS).flatMap(([level,ts])=>Object.entries(ts).flatMap(([topic,ws])=>ws.map(([id,art,de,pl,en])=>({id,art,de,pl,en,topic,level}))));
+const BY=Object.fromEntries(ALL.map(w=>[w.id,w]));
+const MODES={mix:'Mixed',pics:'Find picture',words:'Find word',listen:'Listen',spell:'Spell',art:'der, die, das'};
+const KNOWN=3, KEY='was-ist-das';
+const full=w=>w.art?w.art+' '+w.de:w.de;
+const html=w=>w.art?`<span lang="de"><span class="${w.art}">${w.art}</span> ${w.de}</span>`:`<span lang="de">${w.de}</span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---- progress: per word {l: level 0-5, t: last answered}; newest answer wins when two devices merge
+let S={w:{},reset:0}, prefs={mode:'mix',level:'A1',topic:'',sound:true};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.S)S=o.S;if(o?.prefs)Object.assign(prefs,o.prefs)}catch{}
+if(!MODES[prefs.mode])prefs.mode='mix'; if(!LEVELS[prefs.level])prefs.level='A1'; if(!LEVELS[prefs.level][prefs.topic])prefs.topic='';
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,prefs}))}catch{}};
+const merge=(x,y)=>{const reset=Math.max(x.reset||0,y.reset||0),w={};
+  for(const s of [x.w||{},y.w||{}])for(const k in s)if(BY[k]&&s[k].t>reset&&!(w[k]?.t>=s[k].t))w[k]={l:Math.max(0,Math.min(5,+s[k].l||0)),t:+s[k].t};
+  return{w,reset}};
+let ref=null,timer,busy=false;
+async function sync(){
+  if(!ref)return; if(busy){save();return} busy=true;
+  try{const s=await ref.get();
+    if(!s.metadata?.fromCache){const old=s.exists?s.data():{};S=merge(old,S);local();
+      const sent=JSON.stringify(S);if(sent!==JSON.stringify(merge(old,{})))await ref.set(JSON.parse(sent))}
+  }catch(e){console.warn('Progress not synced',e)}
+  busy=false}
+function save(){local();clearTimeout(timer);timer=setTimeout(sync,1500)}
+(async()=>{const c=window.claude;if(!c?.use)return;
+  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);const id=user&&await user.id();
+  if(db&&id){ref=db.doc('data/users/'+id+'/progress');await sync();if(!answered())foot();if(!$('book').hidden)list()}
+})().catch(()=>{});
+addEventListener('visibilitychange',()=>{if(document.hidden&&ref){clearTimeout(timer);sync()}});
+const lvl=w=>S.w[w.id]?.l||0;
+
+// ---- voice: the device's German voice first, else the app's
+let voice=null,tts=null;const ss=window.speechSynthesis;
+const pickVoice=()=>{const v=(ss?.getVoices()||[]).filter(v=>/^de/i.test(v.lang));voice=v.find(v=>/google|natural|premium|enhanced/i.test(v.name))||v[0]||null};
+pickVoice();ss?.addEventListener?.('voiceschanged',pickVoice);
+window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
+const canSay=()=>!!(voice||tts);
+function say(w){
+  if(voice){ss.cancel();const u=new SpeechSynthesisUtterance(full(w));u.voice=voice;u.lang=voice.lang;u.rate=.85;ss.speak(u)}
+  else if(tts)tts.speak(full(w),{language:'de',rate:.85}).catch(e=>{if(e?.code==='not_granted')tts=null})}
+const auto=w=>{if(prefs.sound&&navigator.userActivation?.hasBeenActive!==false)say(w)};
+
+// ---- choosing questions
+const pool=()=>ALL.filter(w=>w.level===prefs.level&&(!prefs.topic||w.topic===prefs.topic));
+let recent=[],Q=null,go;
+const answered=()=>Q&&Q.done;
+function choose(mode){
+  let c=pool();
+  if(mode==='art')c=c.filter(w=>w.art);
+  if(mode==='spell')c=c.filter(w=>w.de.length<=11&&!/[ -]/.test(w.de));
+  if(!c.length)return null;
+  const fresh=c.filter(w=>!recent.includes(w.id));if(fresh.length)c=fresh;
+  // a handful of words in progress, some new ones, and now and then a known one
+  const learning=c.filter(w=>S.w[w.id]&&lvl(w)<KNOWN),fr=c.filter(w=>!S.w[w.id]),known=c.filter(w=>lvl(w)>=KNOWN).sort((a,b)=>S.w[a.id].t-S.w[b.id].t).slice(0,12);
+  const r=Math.random();
+  const from=r<.2&&known.length?known:learning.length&&(learning.length>=10||r<.6||!fr.length)?learning:fr.length?fr:known;
+  return from[Math.random()*from.length|0]}
+function options(w){
+  const clash=x=>x.de!==w.de&&!CONFUSABLE.some(g=>g.includes(w.id)&&g.includes(x.id));
+  const near=ALL.filter(x=>x.level===w.level&&clash(x)),same=shuffle(near.filter(x=>x.topic===w.topic)),rest=shuffle(near.filter(x=>x.topic!==w.topic));
+  const out=[w];
+  for(const x of [...same,...rest])if(out.length<4&&!out.some(o=>CONFUSABLE.some(g=>g.includes(o.id)&&g.includes(x.id))))out.push(x);
+  return shuffle(out).map(x=>x.id)}
+function ask(){
+  clearTimeout(go);
+  let mode=prefs.mode,w=null;
+  if(mode==='mix'){w=choose('mix');const l=lvl(w),m=['pics','words'];
+    if(l>=1){if(w.art)m.push('art');if(canSay()&&prefs.sound)m.push('listen')}
+    if(l>=2&&w.de.length<=11&&!/[ -]/.test(w.de))m.push('spell','spell');
+    mode=m[Math.random()*m.length|0]}
+  else w=choose(mode);
+  if(!w){Q=null;$('game').innerHTML=`<div class="show"><p class="big">No words with der, die or das here</p><p>Pick another topic above.</p></div>`;foot();return}
+  recent=[...recent,w.id].slice(-Math.min(6,pool().length-1));
+  Q={mode,id:w.id,done:false,slips:0,pos:0};
+  if(mode==='spell')Q.keys=shuffle([...w.de]);else if(mode!=='art')Q.opts=options(w);
+  draw();if(mode==='pics'||mode==='listen')auto(w)}
+
+// ---- drawing
+function draw(){
+  const w=BY[Q.id],g=$('game'),m=Q.mode,done=Q.done?' done':'';
+  const mark=v=>!Q.done?'':v===Q.answer?' right':v===Q.picked?' wrong':'';
+  const dis=Q.done?' disabled style="cursor:default;color:inherit"':'';
+  if(m==='pics'||m==='listen'){
+    g.className='pics'+done;
+    g.innerHTML=`<div class="quad">${Q.opts.map((o,i)=>`<button class="q${mark(o)}" data-v="${o}" aria-label="Picture ${i+1}${Q.done?': '+full(BY[o]):''}"${dis}>${pic(o)}${Q.done?`<span class="tag">${html(BY[o])}</span>`:''}</button>`).join('')}</div>
+    <button class="plate${full(w).length>14?' long':''}" id="say" aria-label="Hear the word">${m==='pics'||Q.done||!canSay()?html(w):''}${SAY}</button>`
+  }else if(m==='words'){
+    g.className='words split'+done;
+    g.innerHTML=`<div class="show">${pic(w.id)}${w.level>'B'?`<span>${w.en}</span>`:''}</div><div class="quad">${Q.opts.map(o=>`<button class="q${mark(o)}" data-v="${o}"${dis}>${html(BY[o])}</button>`).join('')}</div>`
+  }else if(m==='art'){
+    g.className='split'+done;
+    g.innerHTML=`<div class="show">${pic(w.id)}<span class="big" lang="de">${w.de}</span></div><div class="arts">${['der','die','das'].map(a=>`<button class="q${mark(a)}" data-v="${a}" lang="de"${dis}>${a}</button>`).join('')}</div>`
+  }else{
+    g.className='split';
+    g.innerHTML=`<div class="show">${pic(w.id)}<span>${w.en}</span></div><div class="spell"><div class="row" lang="de" aria-label="Your word">${[...w.de].map((c,i)=>`<span class="slot">${i<Q.pos?c:''}</span>`).join('')}</div>
+    <div class="row">${Q.keys.map((c,i)=>`<button class="key" data-k="${i}"${c?'':' disabled'}>${c||''}</button>`).join('')}</div></div>`}
+  foot()}
+function foot(){
+  const w=Q&&BY[Q.id];$('next').hidden=!Q;$('next').textContent=Q?.done?'Next':'Skip';
+  if(Q?.done)$('info').innerHTML=`<b>${html(w)}</b> ${w.pl&&w.pl!==''?`<span lang="de">(die ${w.pl})</span>`:''}<small>${Q.ok?'Right':Q.mode==='spell'?'Spelled with slips':'Not quite'}: ${w.en}</small>`;
+  else{const p=pool(),n=p.filter(w=>lvl(w)>=KNOWN).length;
+    $('info').innerHTML=`${prefs.level}: ${n} of ${p.length} words learned<div class="bar"><i style="width:${n/p.length*100}%"></i></div>`}}
+function finish(ok){
+  const w=BY[Q.id];Q.done=true;Q.ok=ok;
+  S.w[w.id]={l:Math.max(0,Math.min(5,lvl(w)+(ok?1:-1))),t:Date.now()};save();draw();auto(w);
+  if(ok)go=setTimeout(ask,1900);else $('next').focus({preventScroll:true})}
+function pick(v){
+  if(!Q||Q.done)return;Q.answer=Q.mode==='art'?BY[Q.id].art:Q.id;Q.picked=v;finish(v===Q.answer)}
+function letter(i){
+  if(!Q||Q.done||!Q.keys[i])return;const de=[...BY[Q.id].de];
+  if(Q.keys[i]===de[Q.pos]){Q.pos++;Q.keys[i]='';if(Q.pos===de.length)finish(Q.slips<2);else draw()}
+  else{Q.slips++;const b=document.querySelector(`[data-k="${i}"]`);b.classList.add('no');setTimeout(()=>b.classList.remove('no'),300)}}
+
+// ---- word list
+let find='';
+function list(){
+  const f=find.trim().toLowerCase(),tint='abcd';
+  $('cards').innerHTML=Object.keys(LEVELS[prefs.level]).filter(t=>!prefs.topic||t===prefs.topic).map((t,i)=>{
+    const ws=ALL.filter(w=>w.level===prefs.level&&w.topic===t&&(!f||(full(w)+' '+w.pl+' '+w.en).toLowerCase().includes(f)));
+    return ws.length?`<section class="${tint[i%4]}"><h2>${t}</h2><div class="grid">${ws.map(w=>`<button class="card" data-w="${w.id}">${pic(w.id)}<b>${html(w)}</b>${w.pl?`<span lang="de">die ${w.pl}</span>`:''}<span>${w.en}</span><span class="dots" role="img" aria-label="Level ${Math.min(KNOWN,lvl(w))} of ${KNOWN}">${[1,2,3].map(n=>`<i class="${lvl(w)>=n?'on':''}"></i>`).join('')}</span></button>`).join('')}</div></section>`:''}).join('')||'<p style="padding:16px">No word matches. Try a shorter search.</p>'}
+$('book').innerHTML=`<div class="tools"><input id="find" type="search" placeholder="Search German or English" aria-label="Search words"><button id="reset">Reset progress</button><span id="sure" hidden><button id="yes">Yes, forget everything</button> <button id="no">Keep it</button></span><p>Tap a word to hear it. The second line is the plural. Three dots mean learned.</p></div><div id="cards"></div>`;
+$('find').oninput=e=>{find=e.target.value;list()};
+$('reset').onclick=()=>{$('reset').hidden=true;$('sure').hidden=false};
+$('no').onclick=()=>{$('reset').hidden=false;$('sure').hidden=true};
+$('yes').onclick=()=>{S={w:{},reset:Date.now()};save();$('no').onclick();list()};
+$('cards').onclick=e=>{const b=e.target.closest('[data-w]');if(b)say(BY[b.dataset.w])};
+function show(book){clearTimeout(go);$('book').hidden=!book;$('game').hidden=$('modes').hidden=$('foot').hidden=book;$('words').textContent=book?'Play':'Word list';$('words').setAttribute('aria-pressed',book);
+  if(book)list();else if(!Q||Q.done)ask()}
+
+// ---- controls
+const refresh=()=>{clearTimeout(go);recent=[];local();if($('book').hidden)ask();else{Q=null;list()}};
+const levels=()=>{$('levels').innerHTML=Object.keys(LEVELS).map(l=>`<button data-l="${l}" aria-pressed="${l===prefs.level}">${l}</button>`).join('');
+  $('topic').innerHTML='<option value="">All topics</option>'+Object.keys(LEVELS[prefs.level]).map(t=>`<option>${t}</option>`).join('');$('topic').value=prefs.topic};
+levels();
+$('levels').onclick=e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(!l||l===prefs.level)return;prefs.level=l;prefs.topic='';levels();$('levels').querySelector('[aria-pressed=true]').focus();refresh()};
+$('topic').onchange=e=>{prefs.topic=e.target.value;refresh()};
+const tabs=()=>{$('modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k===prefs.mode}">${v}</button>`).join('')};
+$('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;prefs.mode=b.dataset.m;local();tabs();$('modes').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'});ask()};
+const snd=()=>{$('sound').textContent=prefs.sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',prefs.sound)};
+$('sound').onclick=()=>{prefs.sound=!prefs.sound;local();snd();if(!prefs.sound){ss?.cancel();tts?.stop?.()}};
+$('words').onclick=()=>show($('book').hidden);
+$('next').onclick=ask;
+$('game').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='say')say(BY[Q.id]);else if(b.dataset.k)letter(+b.dataset.k);else pick(b.dataset.v)};
+addEventListener('keydown',e=>{
+  if(!$('book').hidden||e.ctrlKey||e.metaKey||e.altKey||/SELECT|INPUT/.test(e.target.tagName)||!Q)return;
+  if(e.key==='Enter'&&Q.done&&e.target.tagName!=='BUTTON'){e.preventDefault();ask()}
+  else if(Q.done)return;
+  else if(Q.mode==='spell'){if(e.key.length>1)return;const k=e.key.toLowerCase(),want=[...BY[Q.id].de][Q.pos];
+    let i=Q.keys.findIndex(c=>c===want&&c.toLowerCase()===k);if(i<0)i=Q.keys.findIndex(c=>c&&c.toLowerCase()===k);if(i>=0){e.preventDefault();letter(i)}}
+  else if(/^[1-4]$/.test(e.key))document.querySelectorAll('.q')[e.key-1]?.click()});
+
+const start=d=>{tabs();snd();if(d?.Q&&BY[d.Q.id]){Q=d.Q;draw()}else ask();if(d?.book)show(true)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({Q,book:!$('book').hidden}));
+if(h?.ready)h.ready(start);else start(h?.data);
+}
+</script></body></html>
